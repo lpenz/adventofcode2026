@@ -5,10 +5,10 @@ jobs:
   omnilint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5.0.0
-      - uses: docker://lpenz/omnilint:0.5.2
+      - uses: actions/checkout@v7.0.1
+      - uses: docker://lpenz/omnilint:0.11.0
   rust:
-    uses: lpenz/ghworkflow-rust/.github/workflows/rust.yml@v0.26.4
+    uses: lpenz/ghworkflow-rust/.github/workflows/rust.yml@v0.33.0
     with:
       coveralls: true
       publish_cratesio: false
