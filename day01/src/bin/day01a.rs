@@ -4,14 +4,18 @@
 
 use day01::*;
 
-fn process(input: &str) -> Result<usize> {
+use std::cmp::Reverse;
+
+fn process(input: &str) -> Result<u32> {
     let input = parser::parse(input)?;
-    Ok(input.len())
+    let mut counts = count_frequencies(input);
+    counts.sort_by_key(|(_, b)| Reverse(*b));
+    Ok(counts[0].0 * counts[1].0 * counts[2].0)
 }
 
 #[test]
 fn test() -> Result<()> {
-    assert_eq!(process(EXAMPLE)?, 21);
+    assert_eq!(process(EXAMPLE)?, 186276);
     Ok(())
 }
 

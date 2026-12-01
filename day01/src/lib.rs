@@ -4,6 +4,8 @@
 
 pub use aoc::*;
 
+use std::collections::HashMap;
+
 pub const EXAMPLE: &str = "57
 57
 55
@@ -52,4 +54,15 @@ fn test() -> Result<()> {
     let input = parser::parse(EXAMPLE)?;
     assert_eq!(input.len(), 21);
     Ok(())
+}
+
+pub fn count_frequencies(input: Vec<u32>) -> Vec<(u32, usize)> {
+    input
+        .into_iter()
+        .fold(HashMap::new(), |mut counter, n| {
+            *counter.entry(n).or_insert(0) += 1;
+            counter
+        })
+        .into_iter()
+        .collect::<Vec<_>>()
 }
