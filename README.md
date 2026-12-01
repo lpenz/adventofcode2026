@@ -1,7 +1,10 @@
-# adventofcode-template
+# adventofcode2026
 
 ![AoC](https://img.shields.io/badge/AoC%20%E2%AD%90-0-yellow)
-[![CI](https://github.com/lpenz/adventofcode-template/workflows/CI/badge.svg)](https://github.com/lpenz/adventofcode-template/actions)
-[![coveralls](https://coveralls.io/repos/github/lpenz/adventofcode-template/badge.svg?branch=main)](https://coveralls.io/github/lpenz/adventofcode-template?branch=main)
+[![CI](https://github.com/lpenz/adventofcode2026/workflows/CI/badge.svg)](https://github.com/lpenz/adventofcode2026/actions)
+[![coveralls](https://coveralls.io/repos/github/lpenz/adventofcode2026/badge.svg?branch=main)](https://coveralls.io/github/lpenz/adventofcode2026?branch=main)
 
-Rust template for the advent of code puzzles at <https://adventofcode.com/>
+Code for the 2026 puzzles at <https://adventofcode.com/2026/>
+
+| [:arrow_left: 2025](https://github.com/lpenz/adventofcode2025) |
+| --- |
