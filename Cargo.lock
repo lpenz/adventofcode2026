@@ -130,6 +130,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "day02"
+version = "0.1.0"
+dependencies = [
+ "aoc",
+ "enumchar",
+ "nom",
+]
+
+[[package]]
+name = "enumchar"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9859d59607f36f2ce700e4d9896115a57b04caa5ac69475418b39f48e81564d5"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "eyre"
 version = "0.6.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
