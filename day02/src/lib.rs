@@ -6,7 +6,7 @@ pub use aoc::*;
 
 use enumchar::EnumChar;
 
-#[derive(Debug, EnumChar, PartialEq, Eq)]
+#[derive(Debug, EnumChar, PartialEq, Eq, Clone, Copy, Hash)]
 pub enum Color {
     #[char('r')]
     R,
@@ -20,6 +20,36 @@ pub enum Color {
     B,
     #[char('v')]
     V,
+}
+
+impl Color {
+    pub fn dist(a: &Color, b: &Color) -> usize {
+        let i = *a as usize;
+        let j = *b as usize;
+        if j >= i { j - i } else { j + 6 - i }
+    }
+
+    pub fn next(&self) -> Color {
+        match self {
+            Color::R => Color::O,
+            Color::O => Color::Y,
+            Color::Y => Color::G,
+            Color::G => Color::B,
+            Color::B => Color::V,
+            Color::V => Color::R,
+        }
+    }
+
+    pub fn prev(&self) -> Color {
+        match self {
+            Color::R => Color::V,
+            Color::O => Color::R,
+            Color::Y => Color::O,
+            Color::G => Color::Y,
+            Color::B => Color::G,
+            Color::V => Color::B,
+        }
+    }
 }
 
 pub const PATTERN: [Color; 6] = [Color::R, Color::O, Color::Y, Color::G, Color::B, Color::V];
@@ -64,4 +94,13 @@ fn test() -> Result<()> {
     let input = parser::parse(EXAMPLE4)?;
     assert_eq!(input.len(), 6);
     Ok(())
+}
+
+#[test]
+fn test_dist() {
+    for c in &PATTERN {
+        assert_eq!(Color::dist(c, c), 0);
+    }
+    assert_eq!(Color::dist(&Color::R, &Color::O), 1);
+    assert_eq!(Color::dist(&Color::O, &Color::R), 5);
 }
