@@ -60,7 +60,7 @@ pub const EXAMPLE3: &str = "vbgyor\n";
 pub const EXAMPLE4: &str = "vvvvvv\n";
 
 pub mod parser {
-    use aoc::parser::*;
+    use aoc::parser_nom::*;
 
     use super::*;
 

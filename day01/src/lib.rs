@@ -30,7 +30,7 @@ pub const EXAMPLE: &str = "57
 ";
 
 pub mod parser {
-    use aoc::parser::*;
+    use aoc::parser_nom::*;
 
     // use super::*;
 
