@@ -43,6 +43,7 @@ dependencies = [
  "humantime",
  "nom",
  "nom-language",
+ "winnow",
 ]
 
 [[package]]
@@ -178,7 +179,6 @@ name = "day00"
 version = "0.1.0"
 dependencies = [
  "aoc",
- "chumsky",
 ]
 
 [[package]]
@@ -186,7 +186,6 @@ name = "day01"
 version = "0.1.0"
 dependencies = [
  "aoc",
- "nom",
 ]
 
 [[package]]
@@ -195,7 +194,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "enumchar",
- "nom",
 ]
 
 [[package]]
@@ -581,6 +579,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
 dependencies = [
  "windows-link",
+]
+
+[[package]]
+name = "winnow"
+version = "0.7.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945"
+dependencies = [
+ "memchr",
 ]
 
 [[package]]

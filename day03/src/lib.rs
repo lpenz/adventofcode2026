@@ -48,13 +48,18 @@ pub type Grid = sqrid::grid_create!(Sqrid, Cell);
 pub use sqrid::Dir;
 
 pub mod parser {
-    use aoc::parser_chumsky::*;
-    // use chumsky::prelude::*;
+    use aoc::parser_winnow::*;
 
     use super::*;
 
+    fn cell(input: &mut &str) -> ModalResult<Cell> {
+        none_of(['\n'])
+            .try_map(|c: char| Cell::try_from(c).map_err(char_err))
+            .parse_next(input)
+    }
+
     pub fn parse(input: &str) -> Result<Grid> {
-        let vecvec = chumsky_parse(input, vecvec(".#"))?;
+        let vecvec = aoc::parser_winnow::parse(input, grid(cell))?;
         let mut g = Grid::default();
         g.extend_from_vecvec(vecvec)?;
         Ok(g)

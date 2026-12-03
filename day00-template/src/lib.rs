@@ -4,27 +4,35 @@
 
 pub use aoc::*;
 
-pub const EXAMPLE: &str = "0\n";
+pub const EXAMPLE: &str = "0\n1\n";
 
 pub mod parser {
-    use aoc::parser_chumsky::*;
-    use chumsky::prelude::*;
+    use aoc::parser_winnow::*;
 
     // use super::*;
 
-    pub fn all<'src>() -> impl Parser<'src, &'src str, Vec<u8>, extra::Err<Rich<'src, char>>> {
-        let line = number().then_ignore(just('\n'));
-        line.repeated().collect()
+    fn line(input: &mut &str) -> ModalResult<u32> {
+        let line = dec_uint.parse_next(input)?;
+        let _ = newline.parse_next(input)?;
+        Ok(line)
     }
 
-    pub fn parse(input: &str) -> Result<Vec<u8>> {
-        chumsky_parse(input, all())
+    pub fn all(input: &mut &str) -> ModalResult<Vec<u32>> {
+        let mut lines = vec![line.parse_next(&mut *input)?];
+        while !input.is_empty() {
+            lines.push(line.parse_next(&mut *input)?);
+        }
+        Ok(lines)
+    }
+
+    pub fn parse(input: &str) -> Result<Vec<u32>> {
+        aoc::parser_winnow::parse(input, all)
     }
 
     #[test]
     fn test() -> Result<()> {
         let input = parse(crate::EXAMPLE)?;
-        assert_eq!(input.len(), 1);
+        assert_eq!(input.len(), 2);
         Ok(())
     }
 }

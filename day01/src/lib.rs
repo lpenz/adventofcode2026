@@ -30,22 +30,26 @@ pub const EXAMPLE: &str = "57
 ";
 
 pub mod parser {
-    use aoc::parser_nom::*;
+    use aoc::parser_winnow::*;
 
     // use super::*;
 
-    fn num(input: &str) -> PResult<&str, u32> {
-        nom::error::context("cannot parse u32", map_res(character::u32, u32::try_from)).parse(input)
+    fn line(input: &mut &str) -> ModalResult<u32> {
+        let line = dec_uint.parse_next(input)?;
+        let _ = newline.parse_next(input)?;
+        Ok(line)
     }
 
-    fn line(input: &str) -> PResult<&str, u32> {
-        let (input, num) = context("num err", num).parse(input)?;
-        let (input, _) = character::newline(input)?;
-        Ok((input, num))
+    pub fn all(input: &mut &str) -> ModalResult<Vec<u32>> {
+        let mut lines = vec![line.parse_next(&mut *input)?];
+        while !input.is_empty() {
+            lines.push(line.parse_next(&mut *input)?);
+        }
+        Ok(lines)
     }
 
     pub fn parse(input: &str) -> Result<Vec<u32>> {
-        aoc::parse_with!(multi::many1(line), input)
+        aoc::parser_winnow::parse(input, all)
     }
 }
 

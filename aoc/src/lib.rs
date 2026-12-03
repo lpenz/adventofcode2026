@@ -22,6 +22,8 @@ pub mod parser_nom;
 
 pub mod parser_chumsky;
 
+pub mod parser_winnow;
+
 /// Wrapper that adds Eq and Ord using Debug
 #[derive(Debug)]
 pub struct OrdWrapper<T>(pub T);

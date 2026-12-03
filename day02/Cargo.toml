@@ -7,4 +7,3 @@ edition = "2024"
 aoc = { path = "../aoc" }
 enumchar = "0.1.3"
 # color-eyre = "0.6.5"
-nom = "8.0.0"

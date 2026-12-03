@@ -11,7 +11,7 @@ fn process(input: &str) -> Result<usize> {
 
 #[test]
 fn test() -> Result<()> {
-    assert_eq!(process(EXAMPLE)?, 1);
+    assert_eq!(process(EXAMPLE)?, 2);
     Ok(())
 }
 

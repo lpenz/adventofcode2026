@@ -60,26 +60,29 @@ pub const EXAMPLE3: &str = "vbgyor\n";
 pub const EXAMPLE4: &str = "vvvvvv\n";
 
 pub mod parser {
-    use aoc::parser_nom::*;
+    use aoc::parser_winnow::*;
 
     use super::*;
 
-    fn color(input: &str) -> PResult<&str, Color> {
-        nom::error::context(
-            "cannot parse color",
-            map_res(nom::character::one_of("roygbv"), Color::try_from),
-        )
-        .parse(input)
+    fn color(input: &mut &str) -> ModalResult<Color> {
+        // `TryFrom` is the single source of truth for valid chars; its error
+        // message is carried by winnow as the error "cause".
+        none_of(['\n'])
+            .try_map(|c: char| Color::try_from(c).map_err(char_err))
+            .parse_next(input)
     }
 
-    fn line(input: &str) -> PResult<&str, Vec<Color>> {
-        let (input, color) = multi::many1(color).parse(input)?;
-        let (input, _) = character::newline(input)?;
-        Ok((input, color))
+    pub fn all(input: &mut &str) -> ModalResult<Vec<Color>> {
+        let mut colors = vec![color.parse_next(&mut *input)?];
+        while !input.starts_with('\n') && !input.is_empty() {
+            colors.push(color.parse_next(&mut *input)?);
+        }
+        let _ = newline.parse_next(input)?;
+        Ok(colors)
     }
 
     pub fn parse(input: &str) -> Result<Vec<Color>> {
-        aoc::parse_with!(line, input)
+        aoc::parser_winnow::parse(input, all)
     }
 }
 
