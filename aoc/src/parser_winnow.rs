@@ -13,6 +13,7 @@ pub use winnow::ascii;
 pub use winnow::ascii::dec_uint;
 pub use winnow::ascii::newline;
 pub use winnow::combinator;
+pub use winnow::combinator::alt;
 pub use winnow::combinator::eof;
 pub use winnow::combinator::repeat;
 pub use winnow::error::ContextError;
