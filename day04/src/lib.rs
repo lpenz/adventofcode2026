@@ -4,8 +4,6 @@
 
 pub use aoc::*;
 
-use std::collections::HashSet;
-
 pub const EXAMPLE: &str = "rgbrgbrgbr
 ?rv
 o??v???y
@@ -75,47 +73,64 @@ pub mod parser {
 
 // Algorithm:
 
-pub fn eval(barcode: &[Color]) -> usize {
-    let r = (1..barcode.len())
-        .find(|i| std::iter::zip(barcode, barcode[0..*i].iter().cycle()).all(|(a, b)| a == b))
-        .unwrap_or(barcode.len());
-    eprintln!("{:?} => {}", barcode, r);
-    r
+fn eval(barcode: &[Color], period: usize) -> bool {
+    std::iter::zip(barcode, barcode[0..period].iter().cycle()).all(|(a, b)| a == b)
+}
+
+fn try_periods(barcode: &[Color]) -> usize {
+    (1..barcode.len())
+        .into_iter()
+        .find(|&period| {
+            let mut bc = Vec::from(barcode);
+            for i in 0..barcode.len() {
+                if bc[i] == Color::Unknown {
+                    if i >= period {
+                        // Copy from behind i as they are never unknown:
+                        bc[i] = bc[i - period];
+                    } else {
+                        // Look forward at multples of period:
+                        for m in 1..barcode.len() {
+                            let j = (i + m * period) % barcode.len();
+                            if bc[j] != Color::Unknown {
+                                bc[i] = bc[j];
+                                break;
+                            }
+                        }
+                    }
+                } else if i > period && bc[i] != Color::Unknown && bc[i] != bc[i - period] {
+                    // Short-circuit, we already know this one isn't going to make it:
+                    return false;
+                }
+            }
+            // We still need to check the result, because the code above doesn't cover all cases:
+            eval(&bc, period)
+        })
+        .unwrap_or(barcode.len())
+}
+
+pub fn process_barcode(mut barcode: Vec<Color>) -> usize {
+    // Move all unknowns at the start to the end:
+    if let Some(r) = barcode
+        .iter()
+        .enumerate()
+        .find(|&(_, &c)| c != Color::Unknown)
+    {
+        let mut prefix = barcode.split_off(r.0);
+        prefix.append(&mut barcode);
+        barcode = prefix;
+    }
+    try_periods(&barcode)
 }
 
 #[test]
-fn test_eval() {
-    let input = parser::parse(EXAMPLE).unwrap();
-    assert_eq!(eval(&input[0]), 3);
-}
-
-pub fn rec(candidates: &HashSet<Color>, barcode: &[Color], mut i: usize) -> usize {
-    while i < barcode.len() && barcode[i] != Color::Unknown {
-        i += 1;
-    }
-    if i == barcode.len() {
-        return eval(barcode);
-    }
-    let mut bc = Vec::from(barcode);
-    candidates
-        .iter()
-        .map(|c| {
-            bc[i] = *c;
-            rec(candidates, &bc, i + 1)
-        })
-        .min()
-        .unwrap()
-}
-
-pub fn process_barcode(barcode: Vec<Color>) -> usize {
-    let candidates = barcode
-        .iter()
-        .filter(|c| c != &&Color::Unknown)
-        .copied()
-        .collect::<HashSet<_>>();
-    if candidates.is_empty() {
-        1
-    } else {
-        rec(&candidates, &barcode, 0)
-    }
+fn test1() -> Result<()> {
+    let input = parser::parse("v?b????y\n")?.remove(0);
+    assert_eq!(process_barcode(input), 3);
+    let input = parser::parse("b???gg?g\n")?.remove(0);
+    assert_eq!(process_barcode(input), 3);
+    let input = parser::parse("o?ybyr?r\n")?.remove(0);
+    assert_eq!(process_barcode(input), 6);
+    let input = parser::parse("yvy?bg??\n")?.remove(0);
+    assert_eq!(process_barcode(input), 6);
+    Ok(())
 }
