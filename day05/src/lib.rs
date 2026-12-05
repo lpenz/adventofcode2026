@@ -8,7 +8,7 @@ pub const EXAMPLE: &str = "[9] [*9] [/2] [1->9] [oct] [bksp]\n";
 
 pub type T = u64;
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy, Hash, PartialEq, Eq)]
 pub enum Button {
     Num(T),
     Mul(T),
@@ -99,7 +99,7 @@ pub mod parser {
     }
 }
 
-#[derive(Default, Clone, Copy)]
+#[derive(Debug, Default, Clone, Copy, Hash, PartialEq, Eq)]
 pub struct Microwave {
     pub v: T,
 }
@@ -138,6 +138,9 @@ impl Microwave {
                 }
                 self.v = sv.parse::<T>().unwrap();
             }
+        }
+        if self.v.to_string().len() > 4 {
+            return Err(eyre!("number too big {}", self.v));
         }
         Ok(())
     }
