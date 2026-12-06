@@ -1,6 +1,6 @@
 # adventofcode2026
 
-![AoC](https://img.shields.io/badge/AoC%20%E2%AD%90-10-yellow)
+![AoC](https://img.shields.io/badge/AoC%20%E2%AD%90-11-yellow)
 [![CI](https://github.com/lpenz/adventofcode2026/workflows/CI/badge.svg)](https://github.com/lpenz/adventofcode2026/actions)
 [![coveralls](https://coveralls.io/repos/github/lpenz/adventofcode2026/badge.svg?branch=main)](https://coveralls.io/github/lpenz/adventofcode2026?branch=main)
 
