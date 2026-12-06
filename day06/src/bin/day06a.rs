@@ -4,20 +4,11 @@
 
 use day06::*;
 
-use std::collections::HashMap;
 use std::collections::HashSet;
 
 fn process(input: &str) -> Result<N> {
     let input = parser::parse(input)?;
-    let mut conns = HashMap::<N, Vec<N>>::default();
-    for mut c in input {
-        for r in &c.right {
-            let e = conns.entry(*r).or_default();
-            e.push(c.left);
-        }
-        let e = conns.entry(c.left).or_default();
-        e.append(&mut c.right);
-    }
+    let mut conns = connections_from(input);
     while conns.len() > 1 {
         let remove = conns
             .extract_if(|_, right| right.len() < 4)

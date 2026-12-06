@@ -4,6 +4,8 @@
 
 pub use aoc::*;
 
+use std::collections::HashMap;
+
 pub const EXAMPLE: &str = "7-8
 6-9,8
 1-4,6
@@ -61,4 +63,17 @@ pub mod parser {
         assert_eq!(input.len(), 7);
         Ok(())
     }
+}
+
+pub fn connections_from(input: Vec<Conn>) -> HashMap<N, Vec<N>> {
+    let mut conns = HashMap::<N, Vec<N>>::default();
+    for mut c in input {
+        for r in &c.right {
+            let e = conns.entry(*r).or_default();
+            e.push(c.left);
+        }
+        let e = conns.entry(c.left).or_default();
+        e.append(&mut c.right);
+    }
+    conns
 }
