@@ -10,6 +10,8 @@ pub use color_eyre::eyre::eyre;
 pub use winnow::ModalResult;
 pub use winnow::Parser;
 pub use winnow::ascii;
+pub use winnow::ascii::alpha1;
+pub use winnow::ascii::dec_int;
 pub use winnow::ascii::dec_uint;
 pub use winnow::ascii::newline;
 pub use winnow::combinator;
