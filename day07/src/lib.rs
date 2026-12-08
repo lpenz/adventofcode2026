@@ -23,6 +23,7 @@ pub type Node = ArrayString<6>;
 pub type Coord = (U, U);
 pub type Steps = (U, U);
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Loc {
     Abs(Coord),
     Rel(Node, Steps),
@@ -60,7 +61,7 @@ pub mod parser {
     }
 
     fn node(input: &mut &str) -> ModalResult<Node> {
-        let nodestr = alpha1.parse_next(input)?;
+        let nodestr = alphanumeric1.parse_next(input)?;
         Ok(Node::from(nodestr).unwrap())
     }
 
