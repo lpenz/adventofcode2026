@@ -21,6 +21,7 @@ pub use winnow::combinator::eof;
 pub use winnow::combinator::repeat;
 pub use winnow::error::ContextError;
 pub use winnow::error::ErrMode;
+pub use winnow::error::FromExternalError;
 pub use winnow::error::StrContext;
 pub use winnow::token;
 pub use winnow::token::literal;
@@ -104,7 +105,7 @@ where
         // Loop instead of `repeat` so a bad line reports its own error and
         // position instead of a generic "unexpected input" from `eof`.
         let mut grid = vec![line.parse_next(&mut *input)?];
-        while !input.is_empty() {
+        while !input.starts_with('\n') && !input.is_empty() {
             grid.push(line.parse_next(&mut *input)?);
         }
         Ok(grid)

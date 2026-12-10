@@ -1,0 +1,12 @@
+[package]
+name = "day10"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aoc = { path = "../aoc" }
+enumchar = "0.1.3"
+itertools = "0.15.0"
+rayon = "1.12.0"
+sqrid = "0.0.35"
+# color-eyre = "0.6.5"
