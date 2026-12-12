@@ -24,6 +24,7 @@ pub use winnow::error::ErrMode;
 pub use winnow::error::FromExternalError;
 pub use winnow::error::StrContext;
 pub use winnow::token;
+pub use winnow::token::any;
 pub use winnow::token::literal;
 pub use winnow::token::none_of;
 pub use winnow::token::one_of;
