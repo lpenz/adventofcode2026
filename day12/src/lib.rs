@@ -75,8 +75,8 @@ pub enum Cell {
     Empty,
 }
 
-// pub type Sqrid = sqrid::sqrid_create!(96, 48, false);
-pub type Sqrid = sqrid::sqrid_create!(5, 5, false);
+pub type Sqrid = sqrid::sqrid_create!(96, 48, false);
+// pub type Sqrid = sqrid::sqrid_create!(4, 4, false);
 pub type Pos = sqrid::pos_create!(Sqrid);
 pub type GridRec = sqrid::grid_create!(Sqrid, RoomId);
 pub type GridMun = sqrid::grid_create!(Sqrid, Cell);
@@ -86,6 +86,15 @@ pub struct Room {
     pub id: RoomId,
     pub gridrec: GridRec,
     pub gridmun: GridMun,
+}
+
+use std::fmt;
+
+impl fmt::Display for Room {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        writeln!(f, "Room \"{}\"", self.id)?;
+        writeln!(f, "{}", self.gridmun)
+    }
 }
 
 pub mod parser {
