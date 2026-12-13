@@ -5,4 +5,4 @@ edition = "2024"
 
 [dependencies]
 aoc = { path = "../aoc" }
-# color-eyre = "0.6.5"
+range-set-blaze = "0.8.0"

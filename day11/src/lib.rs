@@ -20,6 +20,7 @@ acc = acc + -359
 
 pub type Num = i64;
 
+#[derive(Debug)]
 pub enum Op {
     Add(Num),
     Subfrom(Num),
@@ -34,7 +35,7 @@ impl Op {
     }
 }
 
-#[derive(PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 pub enum Cond {
     None,
     Lt(Num),
@@ -51,6 +52,7 @@ impl Cond {
     }
 }
 
+#[derive(Debug)]
 pub struct Expr {
     pub op: Op,
     pub cond: Cond,
