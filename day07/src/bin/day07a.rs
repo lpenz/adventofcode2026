@@ -11,12 +11,12 @@ type Data = HashMap<Node, Loc>;
 fn solve(data: &Data, target: &Node) -> Coord {
     let loc = data.get(target).unwrap();
     match loc {
-        Loc::Abs(c) => *c,
-        Loc::Rel(n, s) => {
+        Loc::Abs(_, c) => *c,
+        Loc::Rel(_, s, n) => {
             let l = solve(data, n);
             (l.0 + s.0, l.1 + s.1)
         }
-        Loc::Between(n1, n2) => {
+        Loc::Between(n1, _, n2) => {
             let c1 = solve(data, n1);
             let c2 = solve(data, n2);
             ((c1.0 + c2.0) / 2, (c1.1 + c2.1) / 2)

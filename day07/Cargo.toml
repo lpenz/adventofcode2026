@@ -6,4 +6,5 @@ edition = "2024"
 [dependencies]
 aoc = { path = "../aoc" }
 arrayvec = "0.7.9"
+z3 = "0.25.0"
 # color-eyre = "0.6.5"

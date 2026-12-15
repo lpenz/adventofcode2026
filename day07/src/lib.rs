@@ -23,10 +23,20 @@ pub type Node = ArrayString<6>;
 pub type Coord = (U, U);
 pub type Steps = (U, U);
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Loc {
-    Abs(Coord),
-    Rel(Node, Steps),
-    Between(Node, Node),
+    Abs(Node, Coord),
+    Rel(Node, Steps, Node),
+    Between(Node, Node, Node),
+}
+
+impl Loc {
+    pub fn rel_steps(&self, node1: &Node, node2: &Node) -> Option<Steps> {
+        match self {
+            Loc::Rel(n1, steps, n2) => (n1 == node1 && n2 == node2).then_some(*steps),
+            _ => None,
+        }
+    }
 }
 
 pub mod parser {
@@ -60,39 +70,45 @@ pub mod parser {
     }
 
     fn node(input: &mut &str) -> ModalResult<Node> {
-        let nodestr = alpha1.parse_next(input)?;
+        let nodestr = alphanumeric1.parse_next(input)?;
         Ok(Node::from(nodestr).unwrap())
     }
 
-    fn loc_abs(input: &mut &str) -> ModalResult<Loc> {
-        "at ".parse_next(input)?;
-        let c = coord.parse_next(input)?;
-        Ok(Loc::Abs(c))
+    fn loc_abs(n0: Node) -> impl Fn(&mut &str) -> ModalResult<Loc> {
+        move |input| {
+            "at ".parse_next(input)?;
+            let c = coord.parse_next(input)?;
+            Ok(Loc::Abs(n0, c))
+        }
     }
 
-    fn loc_rel(input: &mut &str) -> ModalResult<Loc> {
-        let c = steps.parse_next(input)?;
-        " from ".parse_next(input)?;
-        let n = node.parse_next(input)?;
-        Ok(Loc::Rel(n, c))
+    fn loc_rel(n0: Node) -> impl Fn(&mut &str) -> ModalResult<Loc> {
+        move |input| {
+            let c1 = steps.parse_next(input)?;
+            " from ".parse_next(input)?;
+            let n1 = node.parse_next(input)?;
+            Ok(Loc::Rel(n0, c1, n1))
+        }
     }
 
-    fn loc_between(input: &mut &str) -> ModalResult<Loc> {
-        "between ".parse_next(input)?;
-        let n1 = node.parse_next(input)?;
-        " and ".parse_next(input)?;
-        let n2 = node.parse_next(input)?;
-        Ok(Loc::Between(n1, n2))
+    fn loc_between(n0: Node) -> impl Fn(&mut &str) -> ModalResult<Loc> {
+        move |input| {
+            "between ".parse_next(input)?;
+            let n1 = node.parse_next(input)?;
+            " and ".parse_next(input)?;
+            let n2 = node.parse_next(input)?;
+            Ok(Loc::Between(n1, n0, n2))
+        }
     }
 
-    fn loc(input: &mut &str) -> ModalResult<Loc> {
-        alt((loc_abs, loc_rel, loc_between)).parse_next(input)
+    fn loc(n: Node) -> impl Fn(&mut &str) -> ModalResult<Loc> {
+        move |input| alt((loc_abs(n), loc_rel(n), loc_between(n))).parse_next(input)
     }
 
     fn line(input: &mut &str) -> ModalResult<(Node, Loc)> {
         let node = node.parse_next(input)?;
         " is ".parse_next(input)?;
-        let loc = loc.parse_next(input)?;
+        let loc = loc(node).parse_next(input)?;
         "\n".parse_next(input)?;
         Ok((node, loc))
     }
