@@ -4,6 +4,8 @@
 
 pub use aoc::*;
 
+use std::collections::HashSet;
+
 pub const EXAMPLE1: &str = "...#..
 ......
 F...F.
@@ -51,6 +53,25 @@ impl Cell {
     pub const DOWN: [Cell; 3] = [Cell::UD, Cell::DR, Cell::DL];
     pub const LEFT: [Cell; 3] = [Cell::LR, Cell::DL, Cell::UL];
     pub const RIGHT: [Cell; 3] = [Cell::LR, Cell::DR, Cell::UR];
+
+    pub fn from_dirs(dirs: &HashSet<Dir>) -> Cell {
+        Cell::ALL
+            .into_iter()
+            .find(|cell| cell.dirs() == *dirs)
+            .unwrap()
+    }
+
+    pub fn dirs(&self) -> HashSet<Dir> {
+        match self {
+            Cell::UD => [Dir::N, Dir::S].into(),
+            Cell::LR => [Dir::E, Dir::W].into(),
+            Cell::DR => [Dir::E, Dir::S].into(),
+            Cell::DL => [Dir::S, Dir::W].into(),
+            Cell::UR => [Dir::N, Dir::E].into(),
+            Cell::UL => [Dir::N, Dir::W].into(),
+            _ => Default::default(),
+        }
+    }
 
     pub fn costbase(&self) -> u64 {
         match self {
